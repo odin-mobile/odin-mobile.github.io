@@ -340,10 +340,10 @@ button { font: inherit; color: inherit; }
 .groupe-titre:focus-visible { outline: 2px solid var(--c-beam-hi); outline-offset: 2px; border-radius: 6px; }
 .groupe-titre::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: currentColor; box-shadow: 0 0 10px currentColor; }
 .groupe-titre .nb { font-family: var(--ff-mono); font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
-.grille-agents { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
-@media (min-width: 640px) { .grille-agents { grid-template-columns: 1fr 1fr; } }
+.grille-agents { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 12px; }  /* minmax(0,…) : la colonne ne s'elargit plus avec un texte long (2026-12-13) */
+@media (min-width: 640px) { .grille-agents { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .carte-agent {
-  display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left; cursor: pointer;
+  display: flex; gap: 11px; align-items: flex-start; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; text-align: left; cursor: pointer;
   padding: 12px; border-radius: 14px; background: var(--plate-mid); border: 1px solid var(--edge);
   box-shadow: var(--drop), var(--bevel);
 }
@@ -370,12 +370,13 @@ button { font: inherit; color: inherit; }
 .fiche-portrait { width: min(84%, 300px); margin: 4px auto 14px; }
 .fiche-portrait .glyphe { margin: 0 auto; }
 .ca-corps { flex: 1; min-width: 0; }
-.ca-ligne { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.ca-nom { font-size: 16px; font-weight: 600; color: var(--ink-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ca-ligne { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.ca-nom { font-size: 16px; font-weight: 600; color: var(--ink-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+.ca-ligne > .pastille { flex-shrink: 0; }
 .puce-ia { font-family: var(--ff-mono); font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(var(--rgb-beam), .55); color: var(--c-beam); margin-left: 6px; vertical-align: 2px; }
-.ca-desc { font-size: 13px; color: var(--ink-1); opacity: .9; margin-top: 3px; line-height: 1.35; }
-.ca-info { font-family: var(--ff-mono); font-size: 12px; color: var(--ink-2); margin-top: 3px; }
-.ca-alerte { font-size: 13px; color: var(--c-flag-hi); margin-top: 4px; }
+.ca-desc { overflow-wrap: anywhere; font-size: 13px; color: var(--ink-1); opacity: .9; margin-top: 3px; line-height: 1.35; }
+.ca-info { overflow-wrap: anywhere; font-family: var(--ff-mono); font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+.ca-alerte { overflow-wrap: anywhere; font-size: 13px; color: var(--c-flag-hi); margin-top: 4px; }
 
 /* Fiche agent */
 .fiche {
