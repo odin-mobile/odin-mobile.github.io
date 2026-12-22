@@ -13,6 +13,8 @@
 !sw.js
 !manifest.webmanifest
 !etat.chiffre.json
+# 2026-12-22 : widget claude.ai, en clair, compteurs seulement (liste blanche fermee, passerelle.py)
+!odin-widget.json
 !octant.chiffre.json
 !octant.json
 # OCTANT (ODIN 5.15) : l'appli des benchmarks, sous /octant/ (tout son dossier)
